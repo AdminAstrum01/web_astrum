@@ -33,6 +33,11 @@ header > .box-icons > a { box-shadow: none; border-color: var(--astrum-line); }
 .ra-program-card a:hover i,.ongs-directory-link:hover i { transform: translateX(5px); }
 .gradient { animation: none; background: linear-gradient(100deg,#e7cfff,#ffac67); background-clip: text; -webkit-background-clip: text; }
 .footer { border-top: 1px solid var(--astrum-line); box-shadow: none; background: #0d1122; }
+.footer .ra-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; width: 100%; order: -1; }
+.footer .ra-footer-links a { color: #e8dbef; font: 500 12px/1.5 Poppins,sans-serif; text-decoration: none; }
+.footer .ra-footer-links a:hover,.footer .ra-footer-links a:focus-visible { color: #ffac67; text-decoration: underline; }
+.footer:has(.ra-footer-links) { display: flex; flex-wrap: wrap; row-gap: 24px; }
+@media(max-width:700px) { .footer .ra-footer-links { justify-content: flex-start; } }
 @media(min-width:1501px) { header { padding-inline: max(28px,calc((100vw - 1480px)/2)); } }
 
 /* Home: an editorial rhythm of midnight blue, warm ivory and Astrum violet. */
