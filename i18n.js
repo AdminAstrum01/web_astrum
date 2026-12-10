@@ -78,7 +78,9 @@
     };
 
     const ENGLISH_TRANSLATIONS = [
-        ["La edición 2027 está en preparación. Publicaremos las fechas, requisitos y formulario de postulación cuando se confirme su convocatoria.", "The 2027 edition is in preparation. We will publish dates, requirements and the application form when the call is confirmed."],
+        ["Se prevén dos ediciones de APLA al año. La edición 2027 está en preparación; publicaremos sus fechas, requisitos y formulario cuando se confirme la convocatoria.", "Two APLA editions are planned each year. The 2027 edition is in preparation; dates, requirements and the application form will be published once the call is confirmed."],
+        ["Prevemos cuatro ciclos al año. Cada ciclo reúne propuestas de talleres participativos. Los facilitadores diseñan experiencias alrededor de una temática y las desarrollan con el acompañamiento de Red Astrum.", "We plan four cycles a year. Each cycle brings together proposals for participatory workshops. Facilitators design experiences around a topic with support from Red Astrum."],
+        ["Astrum Becas conecta a jóvenes con oportunidades de formación mediante las alianzas de Red Astrum. La línea permanece activa durante el año: conoce las becas que hemos brindado y consulta la disponibilidad de cada nueva convocatoria.", "Astrum Becas connects young people with learning opportunities through Red Astrum partnerships. This work continues throughout the year: explore the scholarships we have offered and check availability for each new call."],
         ["Astrum Conecta acompaña a organizaciones juveniles con formación, mentoría y colaboración. Conoce el ciclo de ingreso y los apoyos de la red.", "Astrum Conecta supports youth organizations through training, mentoring and collaboration. Discover the entry cycle and network support."],
         ["Acompañamiento para organizaciones juveniles", "Support for youth organizations"],
         ["Tu organización no tiene que crecer sola.", "Your organization does not have to grow alone."],
@@ -256,15 +258,6 @@
         ["Acerca de", "About"],
         ["Sobre nosotros", "About us"],
         ["Equipo", "Team"],
-        ["Conecta", "Connect"],
-        ["Impacto", "Impact"],
-        ["Organizaciones", "Organizations"],
-        ["Nuestro trabajo", "Our work"],
-        ["Ritmo 2027", "2027 plans"],
-        ["Ventanilla Astrum", "Astrum Help Desk"],
-        ["Astrum Certifica", "Astrum Certifica"],
-        ["Donar", "Donate"],
-        ["Enlaces del sitio", "Site links"],
         ["ONGs", "NGOs"],
         ["Programas", "Programs"],
         ["Programas de Red Astrum", "Red Astrum programs"],

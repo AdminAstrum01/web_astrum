@@ -33,11 +33,6 @@ header > .box-icons > a { box-shadow: none; border-color: var(--astrum-line); }
 .ra-program-card a:hover i,.ongs-directory-link:hover i { transform: translateX(5px); }
 .gradient { animation: none; background: linear-gradient(100deg,#e7cfff,#ffac67); background-clip: text; -webkit-background-clip: text; }
 .footer { border-top: 1px solid var(--astrum-line); box-shadow: none; background: #0d1122; }
-.footer .ra-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; width: 100%; order: -1; }
-.footer .ra-footer-links a { color: #e8dbef; font: 500 12px/1.5 Poppins,sans-serif; text-decoration: none; }
-.footer .ra-footer-links a:hover,.footer .ra-footer-links a:focus-visible { color: #ffac67; text-decoration: underline; }
-.footer:has(.ra-footer-links) { display: flex; flex-wrap: wrap; row-gap: 24px; }
-@media(max-width:700px) { .footer .ra-footer-links { justify-content: flex-start; } }
 @media(min-width:1501px) { header { padding-inline: max(28px,calc((100vw - 1480px)/2)); } }
 
 /* Home: an editorial rhythm of midnight blue, warm ivory and Astrum violet. */
@@ -58,6 +53,8 @@ header > .box-icons > a { box-shadow: none; border-color: var(--astrum-line); }
 .ra-home .ra-button-outline:hover { background: #d4b8e814; }
 .ra-home .skills-video-box { position: relative; top: auto; right: auto; width: 100%; max-width: none; aspect-ratio: 1; display: grid; place-items: center; }
 .ra-home .skills-video-box > img { width: 94%; height: auto; position: relative; animation: astrum-float 7s ease-in-out infinite; }
+.ra-home .skills-video-box { aspect-ratio: 4 / 3; }
+.ra-home .skills-video-box > img.ra-hero-real-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 22px; animation: none; box-shadow: 0 28px 65px #0005; }
 .hero-orbit { position: absolute; inset: 0; border: 1px solid #d4b8e826; border-radius: 50%; transform: rotate(-24deg) scaleY(.8); }
 .hero-orbit::after { content: ''; position: absolute; width: 12px; height: 12px; background: #ffac67; border-radius: 50%; top: 20%; left: 8%; box-shadow: 0 0 28px #ffac6755; }
 .orbit-label { position: absolute; display: flex; align-items: center; gap: 9px; padding: 13px 16px; border: 1px solid #d4b8e82a; border-radius: 12px; background: #181b33ed; color: #e9dff5; font-size: 10px; box-shadow: 0 12px 35px #0002; }
@@ -95,6 +92,11 @@ header > .box-icons > a { box-shadow: none; border-color: var(--astrum-line); }
 .ra-home .ra-program-icon { margin-bottom: 22px; background: #d4b8e81a; }
 .ra-home .ra-program-status { font-size: 10px; border-radius: 6px; background: #ffffff05; }
 .ra-home .ra-program-card > a { font-size: 12px; color: #ffac67; }
+.ra-network-photos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 24px; }
+.ra-network-photos figure { margin: 0; overflow: hidden; border: 1px solid #d4b8e830; border-radius: 16px; background: #1c2038; }
+.ra-network-photos img { display: block; width: 100%; height: 210px; object-fit: cover; }
+.ra-network-photos figcaption { padding: 13px 16px; color: #eee7f5; font-size: 12px; font-weight: 600; }
+@media(max-width:700px) { .ra-network-photos { grid-template-columns: 1fr; } .ra-network-photos img { height: 230px; } }
 .ra-home .ra-home-events { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; align-items: center; }
 .ra-home-events .ra-programs-heading { grid-column: 1/-1; }
 .home-event-photo { width: 100%; height: 340px; object-fit: cover; border-radius: 18px; }

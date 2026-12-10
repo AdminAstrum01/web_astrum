@@ -1,53 +1,15 @@
 // Shared frontend behavior for Red Astrum.
 (() => {
     "use strict";
+    [document.querySelector("ul.main"), document.querySelector(".sidebar > ul")].forEach(menu => {
+        if (!menu || menu.querySelector('a[href="/blog/"]')) return;
+        const item = document.createElement("li");
+        item.innerHTML = '<a href="/blog/">Blog</a>';
+        const contact = Array.from(menu.children).find(li => li.querySelector('a[href*="#contacto"]'));
+        menu.insertBefore(item, contact || null);
+        if (location.pathname.startsWith("/blog")) item.firstElementChild.setAttribute("aria-current", "page");
+    });
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-
-    // One information architecture across every institutional page. Existing pages
-    // are grouped by purpose, following the navigation pattern of a network site.
-    function organizeSiteNavigation() {
-        const path = location.pathname.replace(/\/(index\.html)?$/, "").replace(/\.html$/, "") || "/";
-        const groups = [
-            { name: "Acerca de", links: [["Sobre nosotros", "/about"], ["Equipo", "/team"]] },
-            { name: "Aprende", links: [["APLA", "/apla"], ["Astrum Clubes", "/astrum-clubes"], ["Astrum Becas", "/astrum-becas"], ["Blog", "/blog/"]] },
-            { name: "Conecta", links: [["Organizaciones", "/ongs"], ["Astrum Conecta", "/astrum-conecta"]] },
-            { name: "Colabora", links: [["Eventos", "/eventos"], ["Picnic Astrum", "/picnic-astrum"], ["Ventanilla Astrum", "/ventanilla/"]] },
-            { name: "Impacto", links: [["Nuestro trabajo", "/#iniciativas"], ["Ritmo 2027", "/#impacto"], ["Astrum Certifica", "/verificar/"]] }
-        ];
-        const active = href => {
-            const target = href.replace(/\/$/, "") || "/";
-            return target === path || (target === "/blog" && path.startsWith("/blog/")) || (target === "/astrum-clubes" && path.startsWith("/astrum-clubes/"));
-        };
-        const linkMarkup = ([name, href]) => `<li><a href="${href}"${active(href) ? ' aria-current="page"' : ""}>${name}</a></li>`;
-        const desktop = document.querySelector("header ul.main");
-        const mobile = document.querySelector(".sidebar > ul");
-        if (desktop) {
-            desktop.innerHTML = `<li><a href="/"${path === "/" ? ' aria-current="page"' : ""}>Inicio</a></li>${groups.map((group, index) => {
-                const selected = group.links.some(([, href]) => active(href));
-                return `<li class="nav-dropdown"><a href="#nav-${index}" aria-haspopup="true" aria-expanded="false"${selected ? ' aria-current="page"' : ""}>${group.name} <i class="bx bx-chevron-down" aria-hidden="true"></i></a><ul id="nav-${index}" aria-label="${group.name}">${group.links.map(linkMarkup).join("")}</ul></li>`;
-            }).join("")}<li><a href="/participa"${path === "/participa" ? ' aria-current="page"' : ""}>Participa</a></li>`;
-            desktop.querySelectorAll(".nav-dropdown").forEach(item => {
-                const trigger = item.querySelector(":scope > a");
-                const setOpen = open => { item.classList.toggle("open", open); trigger.setAttribute("aria-expanded", String(open)); };
-                trigger.addEventListener("click", event => { event.preventDefault(); setOpen(!item.classList.contains("open")); });
-                item.addEventListener("keydown", event => { if (event.key === "Escape") { setOpen(false); trigger.focus(); } });
-                document.addEventListener("click", event => { if (!item.contains(event.target)) setOpen(false); });
-            });
-        }
-        if (mobile) {
-            mobile.innerHTML = `<li><a href="/"${path === "/" ? ' aria-current="page"' : ""}>Inicio</a></li>${groups.map(group => `<li class="sidebar-services"><details${group.links.some(([, href]) => active(href)) ? " open" : ""}><summary><span>${group.name}</span><i class="bx bx-chevron-down" aria-hidden="true"></i></summary><ul aria-label="${group.name}">${group.links.map(linkMarkup).join("")}</ul></details></li>`).join("")}<li><a href="/participa"${path === "/participa" ? ' aria-current="page"' : ""}>Participa</a></li>`;
-        }
-    }
-
-    function organizeFooter() {
-        const footer = document.querySelector(".footer");
-        if (!footer || footer.querySelector(".ra-footer-links")) return;
-        const links = document.createElement("nav");
-        links.className = "ra-footer-links";
-        links.setAttribute("aria-label", "Enlaces del sitio");
-        links.innerHTML = '<a href="/about">Acerca de</a><a href="/apla">Aprende</a><a href="/ongs">Conecta</a><a href="/eventos">Colabora</a><a href="/#impacto">Impacto</a><a href="/participa">Participa</a><a href="/verificar/">Astrum Certifica</a><a href="/donar/">Donar</a><a href="/#contacto">Contacto</a>';
-        footer.prepend(links);
-    }
 
     function ensureSocialMetadata() {
         const title = document.title.trim();
@@ -117,12 +79,197 @@
         videos.forEach(video => observer.observe(video));
     }
 
+    function linkTargets(link, pathname, hash = "") {
+        const rawHref = link?.getAttribute("href");
+        if (!rawHref) return false;
+        try {
+            const url = new URL(rawHref, window.location.origin);
+            const normalizedPath = url.pathname.replace(/\/+$/, "") || "/";
+            return url.origin === window.location.origin
+                && normalizedPath === pathname
+                && (!hash || url.hash === hash);
+        } catch {
+            return false;
+        }
+    }
+
+    function findTopLevelMenuItem(menu, pathname, hash = "") {
+        return Array.from(menu?.children || []).find(item => {
+            return linkTargets(item.querySelector(":scope > a[href]"), pathname, hash);
+        });
+    }
+
+    function addProgramsMenu() {
+        const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+        const isEventPage = ["/eventos", "/picnic-astrum"].includes(normalizedPath);
+        const programs = [{path:"/apla",name:"APLA"},{path:"/astrum-clubes",name:"Astrum Clubes"},{path:"/astrum-conecta",name:"Astrum Conecta"},{path:"/astrum-becas",name:"Astrum Becas"}];
+        const isProgramPage = programs.some(program => program.path === normalizedPath);
+        const programLinks = programs.map(program => `<li><a href="${program.path}"${normalizedPath === program.path ? ' aria-current="page"' : ""}>${program.name}</a></li>`).join("");
+        [document.querySelector("ul.main"), document.querySelector(".sidebar > ul")].forEach(menu => {
+            Array.from(menu?.children || []).forEach(item => {
+                const link = item.querySelector(":scope > a[href]");
+                if (programs.some(program => linkTargets(link, program.path))) item.remove();
+            });
+        });
+
+        [document.querySelector("ul.main"), document.querySelector(".sidebar > ul")].forEach(menu => {
+            Array.from(menu?.children || []).forEach(item => {
+                if (linkTargets(item.querySelector(":scope > a[href]"), "/picnic-astrum")) item.remove();
+            });
+            if (!menu || menu.querySelector('[data-menu="events"]')) return;
+            const eventItem = document.createElement("li");
+            eventItem.dataset.menu = "events";
+            const eventLinks = `<li><a href="/eventos"${normalizedPath === "/eventos" ? ' aria-current="page"' : ""}>Todos los eventos</a></li><li><a href="/picnic-astrum"${normalizedPath === "/picnic-astrum" ? ' aria-current="page"' : ""}>Picnic Astrum</a></li>`;
+            if (menu.matches("ul.main")) {
+                eventItem.className = "nav-dropdown";
+                eventItem.innerHTML = `<a href="#events-menu" aria-haspopup="true" aria-expanded="false"${isEventPage ? ' aria-current="page"' : ""}>Eventos <i class="bx bx-chevron-down" aria-hidden="true"></i></a><ul id="events-menu" aria-label="Eventos de Red Astrum">${eventLinks}</ul>`;
+                const trigger = eventItem.querySelector(":scope > a");
+                const setOpen = open => {
+                    eventItem.classList.toggle("open", open);
+                    trigger.setAttribute("aria-expanded", String(open));
+                };
+                trigger.addEventListener("click", event => {
+                    event.preventDefault();
+                    setOpen(!eventItem.classList.contains("open"));
+                });
+                eventItem.addEventListener("keydown", event => {
+                    if (event.key === "Escape") {
+                        setOpen(false);
+                        trigger.focus();
+                    }
+                });
+                document.addEventListener("click", event => {
+                    if (!eventItem.contains(event.target)) setOpen(false);
+                });
+            } else {
+                eventItem.className = "sidebar-services";
+                eventItem.innerHTML = `<details${isEventPage ? " open" : ""}><summary><span>Eventos</span><i class="bx bx-chevron-down" aria-hidden="true"></i></summary><ul aria-label="Eventos de Red Astrum">${eventLinks}</ul></details>`;
+            }
+            const ngos = findTopLevelMenuItem(menu, "/ongs");
+            if (ngos) ngos.after(eventItem); else menu.appendChild(eventItem);
+        });
+
+        const desktopMenu = document.querySelector("ul.main");
+        if (desktopMenu && !desktopMenu.querySelector('[data-menu="programs"]')) {
+            const item = document.createElement("li");
+            item.className = "nav-dropdown";
+            item.dataset.menu = "programs";
+            item.innerHTML = `<a href="#programs-menu" aria-haspopup="true" aria-expanded="false"${isProgramPage ? ' aria-current="page"' : ""}>Programas <i class="bx bx-chevron-down" aria-hidden="true"></i></a><ul id="programs-menu" aria-label="Programas de Red Astrum">${programLinks}</ul>`;
+            const ngos = findTopLevelMenuItem(desktopMenu, "/ongs");
+            const join = Array.from(desktopMenu.children).find(el => el.querySelector(':scope > a[href="/participa"]'));
+            if (ngos) ngos.after(item); else desktopMenu.insertBefore(item, join || null);
+
+            const trigger = item.querySelector(":scope > a");
+            const setOpen = open => {
+                item.classList.toggle("open", open);
+                trigger?.setAttribute("aria-expanded", String(open));
+            };
+            trigger?.addEventListener("click", event => {
+                event.preventDefault();
+                setOpen(!item.classList.contains("open"));
+            });
+            item.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    setOpen(false);
+                    trigger?.focus();
+                }
+            });
+            document.addEventListener("click", event => {
+                if (!item.contains(event.target)) setOpen(false);
+            });
+        }
+
+        const mobileMenu = document.querySelector(".sidebar > ul");
+        if (mobileMenu && !mobileMenu.querySelector('[data-menu="programs-mobile"]')) {
+            const item = document.createElement("li");
+            item.className = "sidebar-services";
+            item.dataset.menu = "programs-mobile";
+            item.innerHTML = `<details${isProgramPage ? " open" : ""}><summary><span>Programas</span><i class="bx bx-chevron-down" aria-hidden="true"></i></summary><ul aria-label="Programas de Red Astrum">${programLinks}</ul></details>`;
+            const ngos = findTopLevelMenuItem(mobileMenu, "/ongs");
+            const join = Array.from(mobileMenu.children).find(el => el.querySelector(':scope > a[href="/participa"]'));
+            if (ngos) ngos.after(item); else mobileMenu.insertBefore(item, join || null);
+        }
+    }
+
     if (window.location.protocol !== "file:") {
         let cleanPath = window.location.pathname;
         if (cleanPath.endsWith("/index.html")) cleanPath = cleanPath.slice(0, -"/index.html".length) || "/";
         else if (cleanPath.endsWith(".html")) cleanPath = cleanPath.slice(0, -".html".length) || "/";
         if (cleanPath.length > 1 && cleanPath.endsWith("/")) cleanPath = cleanPath.slice(0, -1);
         if (cleanPath !== window.location.pathname) window.history.replaceState(window.history.state, "", `${cleanPath}${window.location.search}${window.location.hash}`);
+    }
+
+    function addServicesMenu() {
+        const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+        const isAstrumCertificaPage = normalizedPath === "/verificar";
+        const isVentanillaPage = normalizedPath === "/ventanilla";
+        const isServicePage = isAstrumCertificaPage || isVentanillaPage;
+
+        document.querySelectorAll([
+            'ul.main > li > a[href="/verificar/"]',
+            'ul.main > li > a[href="/verificar"]',
+            'ul.main > li > a[href="/astropedia"]',
+            '.sidebar > ul > li > a[href="/verificar/"]',
+            '.sidebar > ul > li > a[href="/verificar"]',
+            '.sidebar > ul > li > a[href="/astropedia"]'
+        ].join(",")).forEach(link => link.closest("li")?.remove());
+
+        const desktopMenu = document.querySelector("ul.main");
+        if (desktopMenu && !desktopMenu.querySelector('[data-menu="services"]')) {
+            const item = document.createElement("li");
+            item.className = "nav-dropdown";
+            item.dataset.menu = "services";
+            item.innerHTML = `<a href="#services-menu" aria-haspopup="true" aria-expanded="false"${isServicePage ? ' aria-current="page"' : ""}>Servicios <i class="bx bx-chevron-down" aria-hidden="true"></i></a><ul id="services-menu" aria-label="Servicios de Red Astrum"><li><a href="/verificar/"${isAstrumCertificaPage ? ' aria-current="page"' : ""}>Astrum Certifica</a></li><li><a href="/ventanilla/"${isVentanillaPage ? ' aria-current="page"' : ""}>Ventanilla Astrum</a></li></ul>`;
+
+            const trigger = item.querySelector(":scope > a");
+            const contact = Array.from(desktopMenu.children).find(element => {
+                const link = element.querySelector(":scope > a[href]");
+                if (!link) return false;
+                try {
+                    return new URL(link.getAttribute("href"), window.location.origin).hash === "#contacto";
+                } catch {
+                    return false;
+                }
+            });
+            desktopMenu.insertBefore(item, contact || null);
+
+            const setOpen = open => {
+                item.classList.toggle("open", open);
+                trigger?.setAttribute("aria-expanded", String(open));
+            };
+            trigger?.addEventListener("click", event => {
+                event.preventDefault();
+                setOpen(!item.classList.contains("open"));
+            });
+            item.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    setOpen(false);
+                    trigger?.focus();
+                }
+            });
+            document.addEventListener("click", event => {
+                if (!item.contains(event.target)) setOpen(false);
+            });
+        }
+
+        const mobileMenu = document.querySelector(".sidebar > ul");
+        if (mobileMenu && !mobileMenu.querySelector('[data-menu="services-mobile"]')) {
+            const item = document.createElement("li");
+            item.className = "sidebar-services";
+            item.dataset.menu = "services-mobile";
+            item.innerHTML = `<details${isServicePage ? " open" : ""}><summary><span>Servicios</span><i class="bx bx-chevron-down" aria-hidden="true"></i></summary><ul aria-label="Servicios de Red Astrum"><li><a href="/verificar/"${isAstrumCertificaPage ? ' aria-current="page"' : ""}>Astrum Certifica</a></li><li><a href="/ventanilla/"${isVentanillaPage ? ' aria-current="page"' : ""}>Ventanilla Astrum</a></li></ul></details>`;
+
+            const contact = Array.from(mobileMenu.children).find(element => {
+                const link = element.querySelector(":scope > a[href]");
+                if (!link) return false;
+                try {
+                    return new URL(link.getAttribute("href"), window.location.origin).hash === "#contacto";
+                } catch {
+                    return false;
+                }
+            });
+            mobileMenu.insertBefore(item, contact || null);
+        }
     }
 
     function setupMobileMenu() {
@@ -391,6 +538,6 @@
         });
     }
 
-    ensureSocialMetadata(); optimizeMedia(); setupLazyVideos(); organizeSiteNavigation(); setupMobileMenu(); synchronizePublicNgoState(); setupCounters(); setupReveal(); setupImmersiveMotion(); setupHeader(); setupContactForm(); ensureInstitutionalFooter(); organizeFooter(); addInstitutionalYouTube();
+    ensureSocialMetadata(); optimizeMedia(); setupLazyVideos(); addProgramsMenu(); addServicesMenu(); setupMobileMenu(); synchronizePublicNgoState(); setupCounters(); setupReveal(); setupImmersiveMotion(); setupHeader(); setupContactForm(); ensureInstitutionalFooter(); addInstitutionalYouTube();
 })();
 
