@@ -78,6 +78,7 @@
     };
 
     const ENGLISH_TRANSLATIONS = [
+        ["La edición 2027 está en preparación. Publicaremos las fechas, requisitos y formulario de postulación cuando se confirme su convocatoria.", "The 2027 edition is in preparation. We will publish dates, requirements and the application form when the call is confirmed."],
         ["Astrum Conecta acompaña a organizaciones juveniles con formación, mentoría y colaboración. Conoce el ciclo de ingreso y los apoyos de la red.", "Astrum Conecta supports youth organizations through training, mentoring and collaboration. Discover the entry cycle and network support."],
         ["Acompañamiento para organizaciones juveniles", "Support for youth organizations"],
         ["Tu organización no tiene que crecer sola.", "Your organization does not have to grow alone."],
@@ -262,6 +263,8 @@
         ["Ritmo 2027", "2027 plans"],
         ["Ventanilla Astrum", "Astrum Help Desk"],
         ["Astrum Certifica", "Astrum Certifica"],
+        ["Donar", "Donate"],
+        ["Enlaces del sitio", "Site links"],
         ["ONGs", "NGOs"],
         ["Programas", "Programs"],
         ["Programas de Red Astrum", "Red Astrum programs"],
