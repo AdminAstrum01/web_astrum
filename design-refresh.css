@@ -14,7 +14,7 @@ header .left h2 span { color: #d4b8e8; }
 header ul.main { background: transparent; box-shadow: none; backdrop-filter: none; }
 header ul.main > li > a { font-weight: 500; text-shadow: none; border-radius: 8px; }
 header ul.main > li > a:hover,header ul.main > li > a[aria-current="page"] { color: #f1d9ff; background: #d4b8e813; text-shadow: none; }
-header ul.main > li > a[href*="linktr.ee"] { background: #6b2fa0; color: white; }
+header ul.main > li > a[href="/participa"] { background: #6b2fa0; color: white; }
 header > .box-icons > a { box-shadow: none; border-color: var(--astrum-line); }
 .main ul { margin-top: 8px; background: #15152b; }
 .main ul::before { content: ''; position: absolute; height: 14px; top: -14px; left: 0; width: 100%; }
@@ -249,6 +249,51 @@ header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px
 }
 .motion-paused .ra-home .hero::after,.motion-paused .hero-info h1 .gradient,
 .scene-paused.hero::after,.scene-paused .hero-info h1 .gradient { animation-play-state: paused!important; }
+
+/* 2027: a clear, editorial route through the Astrum ecosystem. */
+.ra-home .hero-info h1 { font-size: clamp(44px,5.6vw,78px); line-height: 1.04; max-width: 750px; }
+.ra-home .hero-info p:not(.hero-eyebrow) { font-size: 16px; line-height: 1.7; max-width: 630px; }
+.ra-home .hero { grid-template-columns: 1.3fr .9fr; }
+.ra-home .ra-programs-heading > p:last-child,
+.ra-home .ra-program-card > p:not(.ra-kicker) { font-size: 16px; line-height: 1.65; }
+.ra-home .ra-program-status { font-size: 13px; }
+.ra-home .ra-program-card > a { font-size: 15px; }
+.ra-home .ra-pathways { width: 100%; padding: 72px max(5%,calc((100% - 1180px)/2)); background: #fffaf3; color: #1b1630; }
+.ra-pathways-head { max-width: 780px; margin-bottom: 30px; }
+.ra-pathways-head .ra-kicker { color: #6b2fa0; }
+.ra-pathways-head h2 { margin: 7px 0 12px; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -.04em; }
+.ra-pathways-head > p:last-child { font-size: 17px; line-height: 1.6; color: #514b60; }
+.ra-pathways-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.ra-pathways-grid a { display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; padding: 25px; color: #fff; text-decoration: none; background: #592187; border-radius: 14px; transition: transform .2s,box-shadow .2s; }
+.ra-pathways-grid a:nth-child(2) { background: #273c82; }
+.ra-pathways-grid a:nth-child(3) { background: #a34b30; }
+.ra-pathways-grid a:nth-child(4) { background: #253d6d; }
+.ra-pathways-grid a:hover,.ra-pathways-grid a:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px #1b163026; }
+.ra-pathways-grid span { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
+.ra-pathways-grid strong { font-size: clamp(20px,1.7vw,26px); line-height: 1.22; letter-spacing: -.02em; }
+.ra-pathways-grid small { font-size: 14px; opacity: .9; }
+.ra-home .ra-contact-routes { max-width: 620px; padding: 35px; border: 1px solid #d4b8e840; border-radius: 18px; background: #201b36; }
+.ra-home .ra-contact-routes h3 { margin: 0 0 12px; font-size: 25px; }
+.ra-home .ra-contact-routes p { font-size: 16px; line-height: 1.65; color: #d7d0df; }
+.ra-home .ra-contact-routes .ra-button { display: inline-flex; margin: 10px 12px 12px 0; }
+.ra-page-participa .ra-detail-grid article a,.ra-conecta-2027 .ra-detail-grid article a { margin-top: 14px; }
+.team-model { width: min(1180px,90%); margin: 30px auto 45px; padding: 35px; border: 1px solid #d4b8e83d; border-radius: 20px; background: #211a38; color: #fff; }
+.team-model h2 { font-size: clamp(26px,3vw,39px); line-height: 1.2; margin: 8px 0 25px; }
+.team-model-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.team-model-grid article { padding: 22px; border-radius: 12px; background: #ffffff10; }
+.team-model-grid h3 { margin: 0 0 10px; font-size: 19px; }
+.team-model p { font-size: 16px; line-height: 1.65; }
+.team-model > .ra-button { display: inline-flex; margin-top: 10px; }
+@media(max-width:900px) {
+ .ra-home .hero { grid-template-columns: 1fr; }
+ .ra-pathways-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .team-model-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:600px) {
+ .ra-home .ra-pathways { padding: 55px 6%; }
+ .ra-pathways-grid { grid-template-columns: 1fr; }
+ .ra-pathways-grid a { min-height: 180px; }
+}
 
 /* Desktop navigation stays visible; the hamburger belongs to mobile layouts only. */
 @media (min-width: 1025px) {
