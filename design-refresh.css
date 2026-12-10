@@ -318,3 +318,34 @@ header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px
  header { grid-template-columns: auto minmax(0, 1fr) auto; }
  header > .box-icons { display: flex; }
 }
+
+/* Six-section institutional navigation and a concise home page. */
+@media (min-width:1281px) {
+ header { grid-template-columns: minmax(195px,1fr) auto minmax(200px,1fr); gap: 12px; }
+ header ul.main { justify-self: center; display: flex; gap: 1px; padding: 0; }
+ header ul.main > li > a { font-size: 12px; padding: 9px 8px; }
+ header > .box-icons { display: flex; justify-self: end; gap: 6px; }
+ header > .menu-icon { display: none; }
+}
+@media (min-width:1025px) and (max-width:1280px) {
+ header { grid-template-columns: minmax(160px,1fr) auto auto; gap: 12px; }
+ header ul.main { display: none; }
+ header > .box-icons { display: flex; justify-self: end; gap: 5px; }
+ header > .box-icons > a { width: 26px; height: 26px; flex-basis: 26px; }
+ header > .menu-icon { display: inline-flex; }
+}
+.ra-home-intro { width: min(1140px,90%); margin: 0 auto; padding: 64px 0 18px; }
+.ra-home-intro h2,.ra-home-ongs h2 { font-size: clamp(27px,3.5vw,43px); line-height: 1.16; letter-spacing: -.03em; margin: 8px 0 12px; }
+.ra-home-intro p:last-child,.ra-home-ongs p:not(.ra-kicker) { max-width: 680px; font-size: 16px; line-height: 1.8; color: #d8d1df; }
+.ra-home-intro a { color: #e8c8ff; font-weight: 700; }
+.ra-home-ongs { width: min(1140px,90%); margin: 55px auto 85px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(26px,5vw,75px); }
+.ra-home-ongs img { width: 100%; height: 390px; object-fit: cover; border-radius: 20px; }
+.ra-home-ongs .ra-button { display: inline-flex; margin-top: 12px; }
+.ra-overview-photo { display: block; width: 100%; max-height: 420px; object-fit: cover; border-radius: 18px; margin: 35px 0; }
+.ra-page-overview .ra-detail-grid article { scroll-margin-top: 120px; }
+.ra-page-overview .ra-detail-grid article .ra-button { display: inline-flex; margin-top: 20px; }
+@media (max-width:700px) {
+ .ra-home-intro { padding: 48px 0 10px; }
+ .ra-home-ongs { grid-template-columns: 1fr; margin: 30px auto 60px; }
+ .ra-home-ongs img { height: 250px; }
+}
