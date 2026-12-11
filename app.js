@@ -6,7 +6,7 @@
     function setupInstitutionalNavigation() {
         const path = location.pathname.replace(/\/(index\.html)?$/, "").replace(/\.html$/, "") || "/";
         const groups = [
-            { label: "Sobre", links: [["Nuestro movimiento", "/about"], ["Nuestro equipo", "/team"], ["Nuestra estructura", "/team#estructura"]] },
+            { label: "Sobre", links: [["Nuestro movimiento", "/about"], ["Nuestro equipo", "/team"], ["Nuestra estructura", "/estructura"]] },
             { label: "Programas", links: [["Astrum Conecta", "/astrum-conecta"], ["APLA", "/apla"], ["Astrum Clubes", "/astrum-clubes"], ["Astrum Becas", "/astrum-becas"]] },
             { label: "Eventos", links: [["Astrum Picnic", "/picnic-astrum"], ["Encuentro de ONGs juveniles", "/eventos#encuentro"], ["A+Prueba", "/eventos#a-prueba"]] },
             { label: "Colaboraciones", links: [["Portal de ONGs", "/ongs"], ["Iniciativas juveniles", "/iniciativas"], ["Blog", "/blog/"]] },
@@ -20,7 +20,7 @@
         const linkMarkup = ([label, href]) => `<li><a href="${href}"${isActive(href) ? ' aria-current="page"' : ""}>${label}</a></li>`;
         const desktop = document.querySelector("header ul.main");
         if (desktop) {
-            desktop.innerHTML = groups.map((group, index) => `<li class="nav-dropdown"><a href="#site-menu-${index}" aria-haspopup="true" aria-expanded="false"${group.links.some(([, href]) => isActive(href)) ? ' aria-current="page"' : ""}>${group.label} <i class="bx bx-chevron-down" aria-hidden="true"></i></a><ul id="site-menu-${index}" aria-label="${group.label}">${group.links.map(linkMarkup).join("")}</ul></li>`).join("");
+            desktop.innerHTML = groups.map((group, index) => `<li class="nav-dropdown"><a href="#site-menu-${index}" aria-haspopup="true" aria-expanded="false"${group.links.some(([, href]) => isActive(href)) ? ' aria-current="page"' : ""}>${group.label} <i class="bx bx-chevron-down" aria-hidden="true"></i></a><ul id="site-menu-${index}" aria-label="${group.label}">${group.links.map(linkMarkup).join("")}</ul></li>`).join("") + `<li class="nav-join"><a href="https://linktr.ee/red_astrum" target="_blank" rel="noopener noreferrer">Únete a Astrum</a></li>`;
             desktop.querySelectorAll(".nav-dropdown").forEach(item => {
                 const trigger = item.querySelector(":scope > a");
                 const setOpen = open => { item.classList.toggle("open", open); trigger.setAttribute("aria-expanded", String(open)); };
@@ -30,7 +30,7 @@
             });
         }
         const mobile = document.querySelector(".sidebar > ul");
-        if (mobile) mobile.innerHTML = groups.map(group => `<li class="sidebar-services"><details${group.links.some(([, href]) => isActive(href)) ? " open" : ""}><summary><span>${group.label}</span><i class="bx bx-chevron-down" aria-hidden="true"></i></summary><ul aria-label="${group.label}">${group.links.map(linkMarkup).join("")}</ul></details></li>`).join("");
+        if (mobile) mobile.innerHTML = groups.map(group => `<li class="sidebar-services"><details${group.links.some(([, href]) => isActive(href)) ? " open" : ""}><summary><span>${group.label}</span><i class="bx bx-chevron-down" aria-hidden="true"></i></summary><ul aria-label="${group.label}">${group.links.map(linkMarkup).join("")}</ul></details></li>`).join("") + `<li class="sidebar-join"><a href="https://linktr.ee/red_astrum" target="_blank" rel="noopener noreferrer">Únete a Astrum</a></li>`;
     }
 
     function ensureSocialMetadata() {
