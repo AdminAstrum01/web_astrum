@@ -78,6 +78,8 @@
     };
 
     const ENGLISH_TRANSLATIONS = [
+        ["14 organizaciones en el reporte institucional", "14 organizations in the institutional report"],
+        ["Una fotografía histórica de la red. Conoce las organizaciones actuales en el portal de ONGs.", "A historical snapshot of the network. Explore its current organizations in the NGO portal."],
         ["Únete a Astrum", "Join Astrum"],
         ["Programas Astrum", "Astrum programs"],
         ["Eventos Astrum", "Astrum events"],
